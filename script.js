@@ -20,6 +20,51 @@ let analyser;
 let dataarray;
 let issetup = false;
 
+canvas.addEventListener('click', () => {
+
+  let acted = false
+
+  if (audio.paused && !acted) {
+
+    audio.play()
+    acted = true;
+
+  }
+  if (audio.play && !acted) {
+
+    audio.pause()
+    acted = true
+
+  }
+
+})
+
+canvas.addEventListener('dblclick', () => {
+
+  indexnow = (indexnow + 1) % songs.length;
+  playsong(indexnow);
+
+})
+
+canvas.addEventListener('wheel', (event) => {
+
+  const vol = audio.volume 
+
+  if (event.deltaY < 0) {
+
+    audio.volume = Math.min(1, audio.volume + 0.02)
+
+  } else if (event.deltaY > 0) {
+
+    audio.volume = Math.max(0, audio.volume - 0.02)
+
+  }
+  
+
+
+})
+
+
 songs.forEach((song, index) => {
   const li = document.createElement("li");
   li.textContent = song.title;
