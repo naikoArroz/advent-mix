@@ -9,21 +9,23 @@
 <body>
     
     
+    <div class="music">
+        
+        <audio id ="audio" ></audio>
 
-    <audio id ="audio" controls></audio>
+        <canvas id="canvas"  height="200px" width="400px"></canvas>
 
-    <div> 
+        <div class="audio-buttons"> 
 
-        <button id="btn-previous"> previous</button>
-        <button id="music-name"> choose one song</button>
-        <button id="btn-next"> next </button>
+            <button class="btn-audio" id="btn-previous"> previous</button>
+            <button class="btn-audio" id="btn-next"> next </button>
+
+        </div>
+
+        <button class="name-audio" id="music-name"> choose one song</button>  
 
     </div>
-
-    <ul id="playlist"></ul>
-
-    <canvas id="canvas"></canvas>
-
+    
     <script src="script.js"></script>
 
 </body>

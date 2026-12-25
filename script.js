@@ -7,9 +7,9 @@ const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
 
 const songs = [
-  { title: "Ressurections - Celeste OST", file: "music/ressurections.mp3" },
+  { title: "Ressurections", file: "music/ressurections.mp3" },
   {
-    title: "Heartbeat, Heartbreak - Persona 4 OST",
+    title: "Heartbeat, Heartbreak",
     file: "music/heartbeat.mp3",
   },
 ];
@@ -20,58 +20,49 @@ let analyser;
 let dataarray;
 let issetup = false;
 
-canvas.addEventListener('click', () => {
+if (audio.paused) {
+  ctx.font = "bold 16px monospace";
+  ctx.fontSize = "64px";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
 
-  let acted = false
+  ctx.fillText(
+    "click to play music",
+    canvas.width / 2,
+    canvas.height / 2,
+    canvas.width,
+  );
+}
 
-  if (audio.paused && !acted) {
+canvas.addEventListener("click", () => {
+  
+  if (audio.paused) {
 
     audio.play()
-    acted = true;
 
-  }
-  if (audio.play && !acted) {
+  }else{
 
     audio.pause()
-    acted = true
-
-  }
-
-})
-
-canvas.addEventListener('dblclick', () => {
-
-  indexnow = (indexnow + 1) % songs.length;
-  playsong(indexnow);
-
-})
-
-canvas.addEventListener('wheel', (event) => {
-
-  const vol = audio.volume 
-
-  if (event.deltaY < 0) {
-
-    audio.volume = Math.min(1, audio.volume + 0.02)
-
-  } else if (event.deltaY > 0) {
-
-    audio.volume = Math.max(0, audio.volume - 0.02)
-
+    
   }
   
-
-
-})
-
-
-songs.forEach((song, index) => {
-  const li = document.createElement("li");
-  li.textContent = song.title;
-  li.style.cursor = "pointer";
-  li.addEventListener("click", () => playsong(index));
-  playlistel.appendChild(li);
 });
+
+canvas.addEventListener("dblclick", () => {
+  indexnow = (indexnow + 1) % songs.length;
+  playsong(indexnow);
+});
+
+canvas.addEventListener("wheel", (event) => {
+  const vol = audio.volume;
+
+  if (event.deltaY < 0) {
+    audio.volume = Math.min(1, audio.volume + 0.02);
+  } else if (event.deltaY > 0) {
+    audio.volume = Math.max(0, audio.volume - 0.02);
+  }
+});
+
 
 function playsong(index) {
   indexnow = index;
@@ -89,6 +80,20 @@ btnprevious.addEventListener("click", () => {
   indexnow = (indexnow - 1 + songs.length) % songs.length;
   playsong(indexnow);
 });
+
+musicnameel.addEventListener("click", () => {
+
+  if (audio.paused) {
+
+    audio.play()
+
+  }else{
+
+    audio.pause()
+    
+  }
+
+})
 
 audio.addEventListener("ended", () => {
   indexnow = (indexnow + 1) % songs.length;
@@ -127,13 +132,17 @@ function draw() {
   const barWidth = (canvas.width / dataarray.length) * 2.5;
   let x = 0;
 
+  let volbarsize = (audio.volume * canvas.height) / 2;
+
   for (let i = 0; i < dataarray.length; i++) {
     const barHeight = dataarray[i];
     ctx.fillStyle = `rgb(${barHeight}, ${barHeight}, ${barHeight})`;
     ctx.fillRect(x, canvas.height - barHeight, barWidth, barHeight);
     x += barWidth + 1;
   }
+  ctx.fillRect(canvas.width - 10, 0, 4, volbarsize);
 }
 
 audio.src = songs[0].file;
 musicnameel.textContent = songs[0].title;
+audio.volume = 0.25;
