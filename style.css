@@ -10,6 +10,7 @@ canvas {
     border: 1px solid #444; 
     border-radius: 10px;
     transition: transform 0.3s ease;
+    margin-top: 0;
 
 }
 canvas:hover {
@@ -26,22 +27,24 @@ canvas:active {
 .btn-audio {
 
     border-radius: 10px;
-    background-color: #c4c4c4;
+    background-color: #e4e4e4;
     color: #212121;
     border: 1px solid #444;
     padding: 5px;
-    width: 180px;
+    width: 80px;
     transition: transform 0.2s ease
 
 }
 
 .name-audio {
 
-    border-radius: 5px;
-    background-color: #c4c4c4;
-    color: #212121;
+    border-radius: 10px 10px 0 0;
+    background-color: #e4e4e4;
+    color: #212121; 
     border: 1px solid #444;
     padding: 3px;
+    margin: 0;
+    width: 190px;
 
 }
 
@@ -51,7 +54,7 @@ canvas:active {
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    width: 400px;
+    width: 200px;
     gap: 10px;
     margin-top: 2px;
 
@@ -71,9 +74,18 @@ canvas:active {
 
 .music {
 
+    display:flex;
+    flex-direction: column;
     position: fixed;
     bottom: 20px;
     right: 20px;
     z-index: 10000; 
+    align-items: center;
+    justify-content: center;
+    filter: 
+    drop-shadow(4px 0 0 #101010) 
+    drop-shadow(-4px 0 0 #101010) 
+    drop-shadow(0 4px 0 #101010) 
+    drop-shadow(0 -4px 0 #101010);
 
 }

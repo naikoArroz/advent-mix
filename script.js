@@ -45,7 +45,7 @@ canvas.addEventListener("click", () => {
     audio.pause()
     
   }
-  
+
 });
 
 canvas.addEventListener("dblclick", () => {
@@ -132,10 +132,12 @@ function draw() {
   const barWidth = (canvas.width / dataarray.length) * 2.5;
   let x = 0;
 
+  
+
   let volbarsize = (audio.volume * canvas.height) / 2;
 
   for (let i = 0; i < dataarray.length; i++) {
-    const barHeight = dataarray[i];
+    const barHeight = (dataarray[i] / 255) * canvas.height
     ctx.fillStyle = `rgb(${barHeight}, ${barHeight}, ${barHeight})`;
     ctx.fillRect(x, canvas.height - barHeight, barWidth, barHeight);
     x += barWidth + 1;
