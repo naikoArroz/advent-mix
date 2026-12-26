@@ -8,20 +8,21 @@ const ctx = canvas.getContext("2d");
 
 const allsongs = [
 
-  { title: "Ressurections", file: "music/ressurections.mp3" },
-  {
-    title: "Heartbeat, Heartbreak",
-    file: "music/heartbeat.mp3",
-  },
+  { title: "Ressurections", file: "music/ressurections.mp3", col: "Celeste" },
+  { title: "Heartbeat, Heartbreak", file: "music/heartbeat.mp3", col: "P4"},
+  { title: "Signs of Love", file: "music/love.mp3", col: "P4"},
+  { title: "Backside of the TV", file: "music/tv.mp3", col: "P4"},
+  { title: "Flashing Lights", file: "music/lights.mp3", col: "Like"},
+  { title: "Army Dreamers", file: "music/dream.mp3", col: "Fav"},
+  { title: "A Cruel Angel's Thesis", file: "music/angel.mp3", col: "Love"},
+  { title: "My Alcoholic Friends", file: "music/alcoholic.mp3", col: "Love"},
+
 
 ];
 
 const songs = [
-  { title: "Ressurections", file: "music/ressurections.mp3" },
-  {
-    title: "Heartbeat, Heartbreak",
-    file: "music/heartbeat.mp3",
-  },
+  { title: "Ressurections", file: "music/ressurections.mp3", col: "Celeste" },
+  
 ];
 
 
@@ -78,7 +79,7 @@ canvas.addEventListener("wheel", (event) => {
 function playsong(index) {
   indexnow = index;
   audio.src = songs[indexnow].file;
-  musicnameel.textContent = songs[indexnow].title;
+  musicnameel.textContent = songs[indexnow].title + " / " + songs[indexnow].col;
   audio.play();
 }
 
@@ -157,18 +158,16 @@ function draw() {
 }
 
 audio.src = songs[0].file;
-musicnameel.textContent = songs[0].title;
+musicnameel.textContent = songs[0].title + " / " + songs[0].col;
 audio.volume = 0.25;
 
 const glass = document.querySelector(".magnifying-glass");
 const candies = document.querySelectorAll(".object");
 const stage = document.querySelector(".stage");
 
-// 2. remember where the glass is (x and y)
 let x = 0;
 let y = 0;
 
-// 3. when a key is pressed...
 
 stage.addEventListener("mousemove", (event) => { 
     
@@ -187,10 +186,13 @@ stage.addEventListener("mousemove", (event) => {
 
     for (const candy of candies) {
 
-        const candyX = candy.offsetLeft + 40
-        const candyY = candy.offsetTop + 40
+        const desk = document.querySelector(".desk");
 
-        if ( Math.abs(x - candyX) < 40 && Math.abs(y - candyY) < 40 ) {
+
+        const candyX = candy.offsetLeft + desk.offsetLeft + 40
+        const candyY = candy.offsetTop + desk.offsetTop + 40
+
+        if ( Math.abs(x - candyX) < 25 && Math.abs(y - candyY) < 25 ) {
             candy.classList.add("big");
             stage.classList.add("open-" + candy.id);
         } else {
