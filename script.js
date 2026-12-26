@@ -6,6 +6,16 @@ const btnnext = document.getElementById("btn-next");
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
 
+const allsongs = [
+
+  { title: "Ressurections", file: "music/ressurections.mp3" },
+  {
+    title: "Heartbeat, Heartbreak",
+    file: "music/heartbeat.mp3",
+  },
+
+];
+
 const songs = [
   { title: "Ressurections", file: "music/ressurections.mp3" },
   {
@@ -13,6 +23,7 @@ const songs = [
     file: "music/heartbeat.mp3",
   },
 ];
+
 
 let indexnow = 0;
 let ctxaudio;
