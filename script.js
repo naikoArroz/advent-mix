@@ -159,3 +159,43 @@ function draw() {
 audio.src = songs[0].file;
 musicnameel.textContent = songs[0].title;
 audio.volume = 0.25;
+
+const glass = document.querySelector(".magnifying-glass");
+const candies = document.querySelectorAll(".object");
+const stage = document.querySelector(".stage");
+
+// 2. remember where the glass is (x and y)
+let x = 0;
+let y = 0;
+
+// 3. when a key is pressed...
+
+stage.addEventListener("mousemove", (event) => { 
+    
+    const rect = stage.getBoundingClientRect();
+
+    x = event.clientX - rect.left; 
+    y = event.clientY - rect.top;
+
+    x = Math.max(0, Math.min(700, x));
+    y = Math.max(0, Math.min(408, y));
+
+    glass.style.left = x - 50 + "px";
+    glass.style.top = y - 50 + "px";
+
+    stage.className = "stage";
+
+    for (const candy of candies) {
+
+        const candyX = candy.offsetLeft + 40
+        const candyY = candy.offsetTop + 40
+
+        if ( Math.abs(x - candyX) < 40 && Math.abs(y - candyY) < 40 ) {
+            candy.classList.add("big");
+            stage.classList.add("open-" + candy.id);
+        } else {
+            candy.classList.remove("big");
+        }
+    }
+    
+});
