@@ -168,32 +168,37 @@ canvas:active {
 
   top: 30px;
   left: 200px;
-  background-image: url("star")
+  background-image: url("star.png")
 
 }
 
 #heartbeat {
   top: 40px;
   left: 40px;
+  background-image: url('p4icon.png');
 }
 #celeste {
   top: 280px;
   left: 40px;
+  background-image: url("straw.png")
 }
 
 #favs {
   top: 160px;
   left: 310px;
+  background-image: url("spiral.png");
 }
 
 #list {
   top: 40px;
   left: 560px;
+  background-image: url("cassete.png");
 }
 
 #song {
   top: 280px;
   left: 560px;
+  background-image: url("gf.png");
 }
 
 #heartbeat-drawer {
