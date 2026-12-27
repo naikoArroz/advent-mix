@@ -1,5 +1,7 @@
 # Naiko's Mix
-mix from 2 past days of advent, i mixed day 5 and 8 (desk and visualizer). (im going to add more description when i finish it)
+mix from 2 past days of advent, i mixed day 5 and 8 (desk and visualizer). 
+
+u can search in the desk with the magnifying glass for items, and each item unlocks a collection of songs wich can be played in the visualizer in the right-bottom of the screen, very fun to make ;D
 
 
 ### about ai use
