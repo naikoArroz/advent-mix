@@ -1,50 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>naiko's mix</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
     <div class="stage">
-        <div class="drawer" id="heartbeat-drawer"><p>a note for you</p></div>
-        <div class="drawer" id="light-drawer"><p>agfdgdgfdg</p></div>
-        <div class="drawer" id="drawing-drawer"><p>a drawing</p></div>
-        <div class="drawer" id="map-drawer"><p>a special place</p></div>
-        <div class="drawer" id="list-drawer"><p>a list</p></div>
-        <div class="drawer" id="song-drawer"><p>our song</p></div>
+      <div class="drawer" id="heartbeat-drawer"><p>a note for you</p></div>
+      <div class="drawer" id="light-drawer"><p>agfdgdgfdg</p></div>
+      <div class="drawer" id="celeste-drawer"><p>a celeste</p></div>
+      <div class="drawer" id="map-drawer"><p>a special place</p></div>
+      <div class="drawer" id="list-drawer"><p>a list</p></div>
+      <div class="drawer" id="song-drawer"><p>our song</p></div>
 
-        <div class="desk">
-            <div class="object" id="heartbeat"></div>
-            <div class="object" id="light"></div>
-            <div class="object" id="drawing"></div>
-            <div class="object" id="map"></div>
-            <div class="object" id="list"></div>
-            <div class="object" id="song"></div>
-            <div class="magnifying-glass"></div>
-        </div>
+      <div class="desk">
+        <div class="object" id="heartbeat"></div>
+        <div class="object" id="light"></div>
+        <div class="object" id="celeste"></div>
+        <div class="object" id="map"></div>
+        <div class="object" id="list"></div>
+        <div class="object" id="song"></div>
+        <div class="magnifying-glass"></div>
+      </div>
     </div>
 
     <div class="music">
-        
-        <audio id ="audio" ></audio>
+      <audio id="audio"></audio>
 
-        <button class="name-audio" id="music-name"> choose one song</button> 
+      <button class="name-audio" id="music-name">choose one song</button>
 
-        <canvas id="canvas"  height="100px" width="200px"></canvas>
+      <canvas id="canvas" height="100px" width="200px"></canvas>
 
-        <div class="audio-buttons"> 
-
-            <button class="btn-audio" id="btn-previous"> previous</button>
-            <button class="btn-audio" id="btn-next"> next </button>
-
-        </div> 
-
+      <div class="audio-buttons">
+        <button class="btn-audio" id="btn-previous">previous</button>
+        <button class="btn-audio" id="btn-next">next</button>
+      </div>
     </div>
-    
-    <script src="script.js"></script>
 
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>

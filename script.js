@@ -195,7 +195,35 @@ stage.addEventListener("mousemove", (event) => {
         if ( Math.abs(x - candyX) < 25 && Math.abs(y - candyY) < 25 ) {
             candy.classList.add("big");
             stage.classList.add("open-" + candy.id);
-        } else {
+
+            if (candy.id === "heartbeat" ) {
+              if (!songs.includes(allsongs[3])) {
+                songs.push(allsongs[1])
+                songs.push(allsongs[2])
+                songs.push(allsongs[3])
+              }
+
+            }
+
+            if (candy.id === "light" ) {
+              if (!songs.includes(allsongs[4])) {
+                songs.push(allsongs[4])
+              }
+              
+            }
+            
+            if (candy.id === "celeste") {
+
+              if (!songs.includes(allsongs[0]))
+              {
+
+                songs.push(allsongs[0])
+
+              }
+
+            }
+
+          } else {
             candy.classList.remove("big");
         }
     }
