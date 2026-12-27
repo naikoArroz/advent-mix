@@ -27,9 +27,10 @@ const allsongs = [
 ];
 
 const songs = [
-  { title: "Ressurections", file: "music/ressurections.mp3", col: "Celeste" },
-  
-];
+
+  { title: "nothing", file: "music/"},
+
+]
 
 
 let indexnow = 0;
@@ -119,6 +120,7 @@ audio.addEventListener("ended", () => {
 });
 
 audio.addEventListener("play", () => {
+  
   if (!issetup) {
     ctxaudio = new (window.AudioContext || window.webkitAudioContext)();
     analyser = ctxaudio.createAnalyser();
@@ -202,6 +204,7 @@ stage.addEventListener("mousemove", (event) => {
             candy.classList.add("big");
             stage.classList.add("open-" + candy.id);
 
+
             if (candy.id === "heartbeat" ) {
               if (!songs.includes(allsongs[3])) {
                 songs.push(allsongs[1])
@@ -269,6 +272,7 @@ stage.addEventListener("mousemove", (event) => {
               }
 
             }
+            
 
           } else {
             candy.classList.remove("big");
