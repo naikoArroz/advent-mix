@@ -14,8 +14,14 @@ const allsongs = [
   { title: "Backside of the TV", file: "music/tv.mp3", col: "P4"},
   { title: "Flashing Lights", file: "music/lights.mp3", col: "Like"},
   { title: "Army Dreamers", file: "music/dream.mp3", col: "Fav"},
-  { title: "A Cruel Angel's Thesis", file: "music/angel.mp3", col: "Love"},
-  { title: "My Alcoholic Friends", file: "music/alcoholic.mp3", col: "Love"},
+  { title: "A Cruel Angel's Thesis", file: "music/angel.mp3", col: "Like"},
+  { title: "My Alcoholic Friends", file: "music/alcoholic.mp3", col: "Like"},
+  { title: "Charlie's Inferno", file: "music/charlie.mp3", col: "Like"},
+  { title: "Goddamn", file: "music/damn.mp3", col: "Past"},
+  { title: "Headlock", file: "music/lock.mp3", col: "Past"},
+  { title: "ロストアンブレラ", file: "music/tsu.mp3", col: "Past"},
+  { title: "Tears dont fall", file: "music/mimi.mp3", col: "GF"},
+
 
 
 ];
@@ -201,6 +207,7 @@ stage.addEventListener("mousemove", (event) => {
                 songs.push(allsongs[1])
                 songs.push(allsongs[2])
                 songs.push(allsongs[3])
+                showtoast("P4 collection unlocked!")
               }
 
             }
@@ -208,6 +215,10 @@ stage.addEventListener("mousemove", (event) => {
             if (candy.id === "light" ) {
               if (!songs.includes(allsongs[4])) {
                 songs.push(allsongs[4])
+                songs.push(allsongs[6])
+                songs.push(allsongs[7])
+                songs.push(allsongs[8])
+                showtoast("Songs I Like collection unlocked!")
               }
               
             }
@@ -218,6 +229,42 @@ stage.addEventListener("mousemove", (event) => {
               {
 
                 songs.push(allsongs[0])
+                showtoast("Celeste collection unlocked!")
+
+              }
+
+            }
+            if (candy.id === "favs") {
+
+              if (!songs.includes(allsongs[5]))
+              {
+
+                songs.push(allsongs[5])
+                showtoast("Favorite collection unlocked!")
+
+              }
+
+            }
+            if (candy.id === "list") {
+
+              if (!songs.includes(allsongs[9])) {
+
+                songs.push(allsongs[9])
+                songs.push(allsongs[10])
+                songs.push(allsongs[11])
+
+                showtoast("Past collection unlocked!")
+
+              }
+
+            }
+            if (candy.id === "song") {
+
+              if (!songs.includes(allsongs[12])){
+
+                songs.push(allsongs[12])
+
+                showtoast("GF collection unlocked!")
 
               }
 
@@ -229,3 +276,20 @@ stage.addEventListener("mousemove", (event) => {
     }
     
 });
+
+let timeoutAdvise;
+
+function showtoast(mensagem) {
+  const toast = document.getElementById('toast');
+  
+  toast.textContent = mensagem;
+  toast.classList.add('show');
+
+  // Limpa o timer anterior caso o usuário clique várias vezes seguidas
+  clearTimeout(timeoutAdvise);
+
+  // Esconde após 3 segundos (3000ms)
+  timeoutAdvise = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 1750);
+}

@@ -96,32 +96,26 @@ canvas:active {
   border: 3px solid rgb(94, 94, 94);
   background: #cacaca;
   z-index: 0;
-  flex-direction: column;  
-
+  flex-direction: column;
 }
 
 .drawer p {
-
-    color: #212121;
-    margin-left: 4px;
-    margin-bottom: 0;
+  color: #212121;
+  margin-left: 4px;
+  margin-bottom: 0;
 }
 
 .drawer h1 {
-
-    color: #212121;
-    font-size: 30px;
-    margin-bottom: 0px;
-}   
+  color: #212121;
+  font-size: 30px;
+  margin-bottom: 0px;
+}
 
 .drawer img {
-
-    
-    top: 50%;
-    left: 50%;
-    border: 1px solid rgb(94, 94, 94);
-    border-radius: 0 10px 10px 0
-
+  top: 50%;
+  left: 50%;
+  border: 1px solid rgb(94, 94, 94);
+  border-radius: 0 10px 10px 0;
 }
 
 .magnifying-glass {
@@ -169,6 +163,15 @@ canvas:active {
 .object.big {
   background-size: 80px;
 }
+
+#light {
+
+  top: 30px;
+  left: 200px;
+  background-image: url("star")
+
+}
+
 #heartbeat {
   top: 40px;
   left: 40px;
@@ -178,7 +181,7 @@ canvas:active {
   left: 40px;
 }
 
-#map {
+#favs {
   top: 160px;
   left: 310px;
 }
@@ -231,7 +234,7 @@ canvas:active {
   border-radius: 0 15px 15px 0;
 }
 
-#map-drawer {
+#favs-drawer {
   top: 50%;
   left: 50%;
   width: 420px;
@@ -300,7 +303,30 @@ canvas:active {
   transition: transform 0.6s 0.4s;
 }
 
-.stage.open-map #map-drawer {
+.stage.open-favs #favs-drawer {
   transform: scale(1);
   transition: transform 0.6s 0.4s;
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px); 
+  background-color: #222;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-family: sans-serif;
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0); 
 }
